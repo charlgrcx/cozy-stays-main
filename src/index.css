@@ -1,0 +1,184 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================= */
+/*      LUXURY DESIGN SYSTEM     */
+/* ============================= */
+
+@layer base {
+  :root {
+    /* Core palette */
+    --background: 45 40% 96%;
+    --foreground: 180 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 180 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 180 10% 10%;
+
+    --primary: 158 35% 23%; /* deep elegant green */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 45 35% 92%;
+    --secondary-foreground: 180 10% 10%;
+
+    --muted: 45 20% 90%;
+    --muted-foreground: 160 10% 35%;
+
+    --accent: 38 45% 70%;
+    --accent-foreground: 180 10% 10%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 60% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 30 10% 15%;
+
+    --border: 40 25% 85%;
+    --input: 40 25% 88%;
+    --ring: 158 35% 23%;
+
+    --radius: 0.5rem;
+
+    /* ✅ GREEN HERO GRADIENT (CTA + any section using .gradient-hero) */
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(158 35% 23%),
+      hsl(158 40% 18%)
+    );
+
+    /* Admin sidebar tokens (keep green, make text readable) */
+    --sidebar-background: 158 35% 18%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 158 35% 30%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 158 25% 24%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 158 25% 22%;
+    --sidebar-ring: 158 35% 30%;
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(30 20% 20% / 0.1);
+    --shadow-elevated: 0 12px 40px -8px hsl(30 20% 20% / 0.15);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Playfair Display", serif;
+    @apply tracking-tight;
+  }
+}
+
+/* ============================= */
+/*      TYPOGRAPHY STYLES        */
+/* ============================= */
+
+@layer components {
+  .text-display {
+    font-family: "Playfair Display", serif;
+    @apply text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight;
+  }
+
+  .text-headline {
+    font-family: "Playfair Display", serif;
+    @apply text-2xl md:text-3xl font-medium tracking-tight;
+  }
+
+  /* ✅ Use this ONLY on the green "Mendoza Spring Residences" text */
+  .hero-title {
+    /* thinner stroke */
+    -webkit-text-stroke: 0.6px rgba(255, 255, 255, 0.9);
+    paint-order: stroke fill;
+
+    /* subtle depth so it reads on photos */
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  }
+
+  /* CTA gradient utility */
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+}
+
+/* ============================= */
+/* ADMIN SIDEBAR READABILITY FIX */
+/* ============================= */
+
+/* This targets shadcn sidebar reliably */
+[data-sidebar],
+[data-sidebar] * {
+  color: #ffffff;
+}
+
+/* Icons inside sidebar */
+[data-sidebar] svg {
+  color: #ffffff;
+}
+
+/* Active/hover states stay readable */
+[data-sidebar] a:hover,
+[data-sidebar] [aria-current="page"],
+[data-sidebar] .active {
+  color: #ffffff;
+}
+
+/* ============================= */
+/* OPTIONAL: Hero text backdrop  */
+/* (ONLY if you add class hero-text-backdrop in the hero wrapper) */
+/* ============================= */
+
+.hero-text-backdrop {
+  position: relative;
+}
+
+.hero-text-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -18px -22px;
+  border-radius: 26px;
+
+  /* soft dark fade behind text */
+  background: radial-gradient(
+    ellipse at 20% 40%,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.2) 55%,
+    rgba(0, 0, 0, 0) 100%
+  );
+
+  filter: blur(10px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-text-backdrop > * {
+  position: relative;
+  z-index: 1;
+}
